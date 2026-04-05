@@ -27,6 +27,16 @@ go.work.sum
 # env file
 .env
 
+# Build output
+bin/
+
 # Editor/IDE
-# .idea/
-# .vscode/
+.idea/
+.vscode/
+
+# AI assistant files
+.omc/
+.claude/
+memory/
+CLAUDE.md
+AGENTS.md

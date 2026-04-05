@@ -1,0 +1,42 @@
+version: "3"
+
+tasks:
+  build:
+    desc: Build the bot binary
+    cmd: go build -o bin/bot ./cmd/bot/
+
+  run:
+    desc: Run the bot locally
+    cmd: go run ./cmd/bot/
+
+  test:
+    desc: Run tests
+    cmd: go test ./...
+
+  vet:
+    desc: Run go vet
+    cmd: go vet ./...
+
+  docker-build:
+    desc: Build the Docker image
+    cmd: docker compose build
+
+  up:
+    desc: Start the bot in Docker (detached)
+    cmd: docker compose up -d && docker compose logs -f
+
+  down:
+    desc: Stop Docker containers
+    cmd: docker compose down
+
+  rebuild:
+    desc: Full rebuild — stop, rebuild image without cache, start
+    cmds:
+      - docker compose down
+      - docker compose build --no-cache
+      - docker compose up -d
+      - docker compose logs -f
+
+  logs:
+    desc: Tail Docker logs
+    cmd: docker compose logs -f
